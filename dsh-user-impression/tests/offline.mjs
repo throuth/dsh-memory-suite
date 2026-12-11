@@ -73,7 +73,7 @@ assert.match(module.renderImpression(impression), /目标清楚/)
 impression = module.deleteEntry(impression, merged.entry.id)
 assert.doesNotMatch(module.renderImpression(impression), /目标清楚/)
 
-impression = module.setSettings(impression, { addressee: '老大', maxChars: 900 })
+impression = module.setSettings(impression, { addressee: '用户', maxChars: 900 })
 assert.equal(impression.maxChars, 900)
 assert.throws(() => module.setState(impression, {}), /至少需要填一项/)
 

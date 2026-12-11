@@ -168,7 +168,7 @@ assert.doesNotMatch(contexts.get('user-impression').text(), /说话直接/)
 
 const settings = response()
 await routes.get('/user-impression/api/settings').handler(
-  request({ addressee: '老大', maxChars: 900 }),
+  request({ addressee: '用户', maxChars: 900 }),
   settings,
 )
 assert.equal(settings.status, 200)

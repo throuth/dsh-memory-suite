@@ -43,7 +43,7 @@ assert.match(signals[0].quote, /以后先查笔记/)
 
 // ③ 提示内容 + 消费记录
 const hint = buildSignalHint(signals, [], now)
-assert.match(hint.text, /老大 30 天内第 2 次说类似的话/)
+assert.match(hint.text, /用户 30 天内第 2 次说类似的话/)
 assert.equal(hint.record.count, 2)
 assert.ok(hint.record.key)
 
@@ -84,15 +84,15 @@ const snap = snapshotMemory({ impressionPath, personaPath })
 assert.equal(wroteSinceSnapshot({ impressionPath, personaPath }, snap), false, '没变 → 不算写过')
 
 // 设置页改了名字（growth 不动）→ 不算写过
-fs.writeFileSync(personaPath, JSON.stringify({ name: '小忆', growth: '- 旧成长' }), 'utf8')
+fs.writeFileSync(personaPath, JSON.stringify({ name: '助手', growth: '- 旧成长' }), 'utf8')
 assert.equal(wroteSinceSnapshot({ impressionPath, personaPath }, snap), false, '改名字不该误判为写过')
 
 // 成长层追加 → 算写过
-fs.writeFileSync(personaPath, JSON.stringify({ name: '小忆', growth: '- 旧成长\n- 新成长' }), 'utf8')
+fs.writeFileSync(personaPath, JSON.stringify({ name: '助手', growth: '- 旧成长\n- 新成长' }), 'utf8')
 assert.equal(wroteSinceSnapshot({ impressionPath, personaPath }, snap), true)
 
 // 恢复成长层，改印象条目 → 算写过
-fs.writeFileSync(personaPath, JSON.stringify({ name: '小忆', growth: '- 旧成长' }), 'utf8')
+fs.writeFileSync(personaPath, JSON.stringify({ name: '助手', growth: '- 旧成长' }), 'utf8')
 fs.writeFileSync(impressionPath, JSON.stringify({ entries: [{ id: 'a', updatedAt: '2026-12-11' }] }), 'utf8')
 assert.equal(wroteSinceSnapshot({ impressionPath, personaPath }, snap), true)
 

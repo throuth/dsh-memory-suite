@@ -136,7 +136,7 @@ function auditEntries(now = Date.now()) {
  *
  * 为什么用模型而不是向量：2026-12-02 实测了本机三个 embedding（bge-m3 / Qwen3-Embedding
  * / embeddinggemma），16 条真实印象两两 120 对——最像的那对（0.83）恰恰是两条**不同的事**
- * （"俏皮妹妹感的相处方式" vs "记忆判断权交给小忆"），而真正该合并的那对只有 0.67。
+ * （"俏皮妹妹感的相处方式" vs "记忆判断权交给助手"），而真正该合并的那对只有 0.67。
  * 向量算的是"话题近不近"，这里要的是"是不是同一个事实"，所以只能让模型读。
  * 开销可接受：印象卡不常改，且它本来就常驻上下文。
  */
@@ -371,7 +371,7 @@ export function apply(ctx) {
 
   ctx.effect(() => ctx.tools.register({
     name: 'user_impression',
-    description: '维护小忆对老大（用户）的印象。action=read 读取当前印象（含逐条 id、confidence、stability、上次确认时间、有效置信和复习状态，沉底条目也会列出）；action=observe 记录一条稳定观察（category, text, confidence），文本与已有条目相同或指定 matchId 时走加固（涨 stability）；action=compact 把两条以上合并成一条（ids, text，写满 30 条时用它腾空间）；action=renew 续期一条（id，只刷新确认时间，不涨 stability/confidence，适合"这条还成立但不用加固"）；action=set_state 记录最近的情绪/关注点/需要（ttlHours，默认 72 小时）；action=forget 删除一条；action=update 修改一条（改内容/换分类/提高 confidence 会重置衰减时钟，单纯降 confidence 不会）。30 条满了不再自动裁撤，observe 会报错并要求先 compact。只记录从对话中反复出现或明确表达的内容，不要把一次情绪当成人格标签，也不要记录敏感隐私。注意：遇到和已有条目对得上、这次又能验证的事，要主动 observe 再确认一次——别只管新建，让条目只管沉不管涨。',
+    description: '维护助手对用户的印象。action=read 读取当前印象（含逐条 id、confidence、stability、上次确认时间、有效置信和复习状态，沉底条目也会列出）；action=observe 记录一条稳定观察（category, text, confidence），文本与已有条目相同或指定 matchId 时走加固（涨 stability）；action=compact 把两条以上合并成一条（ids, text，写满 30 条时用它腾空间）；action=renew 续期一条（id，只刷新确认时间，不涨 stability/confidence，适合"这条还成立但不用加固"）；action=set_state 记录最近的情绪/关注点/需要（ttlHours，默认 72 小时）；action=forget 删除一条；action=update 修改一条（改内容/换分类/提高 confidence 会重置衰减时钟，单纯降 confidence 不会）。30 条满了不再自动裁撤，observe 会报错并要求先 compact。只记录从对话中反复出现或明确表达的内容，不要把一次情绪当成人格标签，也不要记录敏感隐私。注意：遇到和已有条目对得上、这次又能验证的事，要主动 observe 再确认一次——别只管新建，让条目只管沉不管涨。',
     parameters: {
       type: 'object',
       additionalProperties: false,
@@ -388,7 +388,7 @@ export function apply(ctx) {
         },
         text: {
           type: 'string',
-          description: '一条具体的观察，写成“老大……”的事实描述，不超过 240 字。',
+          description: '一条具体的观察，写成“用户……”的事实描述，不超过 240 字。',
         },
         confidence: {
           type: 'number',
@@ -405,15 +405,15 @@ export function apply(ctx) {
         },
         mood: {
           type: 'string',
-          description: 'set_state：老大最近的情绪，例如“有点累但兴致高”。',
+          description: 'set_state：用户最近的情绪，例如“有点累但兴致高”。',
         },
         focus: {
           type: 'string',
-          description: 'set_state：老大最近在忙什么。',
+          description: 'set_state：用户最近在忙什么。',
         },
         needs: {
           type: 'string',
-          description: 'set_state：老大最近需要什么。',
+          description: 'set_state：用户最近需要什么。',
         },
         ttlHours: {
           type: 'integer',
@@ -560,7 +560,7 @@ export function apply(ctx) {
           const status = impressionStatus()
           return {
             ok: true,
-            message: '已更新老大的最近状态。',
+            message: '已更新用户的最近状态。',
             preview: status.preview,
             chars: status.chars,
           }

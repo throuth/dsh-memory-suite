@@ -58,10 +58,10 @@ window.__ModuleLoader__.load({
         error: 'Something went wrong',
       },
       zh: {
-        section: '对老大的印象',
+        section: '对用户的印象',
         titlePrefix: '对',
         titleSuffix: '的印象',
-        intro: '这不是老大的人设，而是小忆从对话里逐渐形成的观察。只注入一小段，用来让回应更有温度；你可以修改或删除。',
+        intro: '这不是用户的人设，而是助手从对话里逐渐形成的观察。只注入一小段，用来让回应更有温度；你可以修改或删除。',
         loading: '加载中…',
         currentTitle: '最近',
         currentHint: '最近的情绪、在忙什么、需要什么。会自动过期，避免旧状态一直留在上下文里。',
@@ -318,7 +318,7 @@ window.__ModuleLoader__.load({
       const [data, setData] = React.useState(null)
       const [stateForm, setStateForm] = React.useState({ mood: '', focus: '', needs: '', ttlHours: 72 })
       const [entryForm, setEntryForm] = React.useState({ category: 'style', text: '', confidence: 0.7 })
-      const [settingsForm, setSettingsForm] = React.useState({ addressee: '老大', maxChars: 800 })
+      const [settingsForm, setSettingsForm] = React.useState({ addressee: '用户', maxChars: 800 })
       const [notice, setNotice] = React.useState(null)
       const [busy, setBusy] = React.useState('')
 

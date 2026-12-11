@@ -3,7 +3,7 @@
  *
  * 职责只有三件，全部是机械的：
  * 1. 按 kind + 归一化后的精确串把候选聚成模式，统计最近 30 天的次数；
- * 2. 次数 ≥2 的模式生成一行事实提示（"老大 30 天内第 N 次说类似的话：「…」"）；
+ * 2. 次数 ≥2 的模式生成一行事实提示（"用户 30 天内第 N 次说类似的话：「…」"）；
  * 3. 记录已展示的提示（signals-shown.jsonl，只 append），同一模式 7 天内不再重复。
  *
  * 不做的事：不判断"该不该写"，不做模糊相似（阈值本身就是判据），不写印象/人设。
@@ -86,9 +86,9 @@ export function buildSignalHint(signals, shown, now = Date.now()) {
   if (!pick) return null
   const cleaned = pick.quote.replace(/[\r\n「」]/g, ' ')
   const quote = cleaned.length > 60 ? `${cleaned.slice(0, 60)}…` : cleaned
-  // 捕获只取用户消息，所以这里的描述对象是老大，不是「你」——写在系统提示里时
-  // 「你」指的是模型自己，会把老大的话错记到自己头上。
-  const text = `老大 30 天内第 ${pick.count} 次说类似的话：「${quote}」`.slice(0, MAX_HINT_CHARS)
+  // 捕获只取用户消息，所以这里的描述对象是用户，不是「你」——写在系统提示里时
+  // 「你」指的是模型自己，会把用户的话错记到自己头上。
+  const text = `用户 30 天内第 ${pick.count} 次说类似的话：「${quote}」`.slice(0, MAX_HINT_CHARS)
   return { text, record: { at: new Date(now).toISOString(), key: pick.key, count: pick.count } }
 }
 

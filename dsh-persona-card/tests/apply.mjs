@@ -144,12 +144,12 @@ assert.equal(JSON.parse(badThinking.body).code, 'INVALID_THINKING')
 
 const preview = response()
 await routes.get('/persona-card/api/preview').handler(
-  request({ name: '小忆', thinking: 2 }),
+  request({ name: '助手', thinking: 2 }),
   preview,
 )
 const previewBody = JSON.parse(preview.body)
 assert.equal(preview.status, 200)
-assert.match(previewBody.preview, /小忆的人设卡/)
+assert.match(previewBody.preview, /助手的人设卡/)
 assert.equal(previewBody.chars, previewBody.preview.length)
 assert.match(sections.get('persona-card').text(), /阿忆的人设卡/)
 
