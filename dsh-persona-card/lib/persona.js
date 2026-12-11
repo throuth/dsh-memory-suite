@@ -449,7 +449,16 @@ export function renderPersona(persona) {
   ]
   if (normalized.quirks) lines.push(`- 小习惯：${compact(normalized.quirks)}`)
   if (normalized.extra) lines.push(`- 补充：${compact(normalized.extra)}`)
-  if (normalized.growth) lines.push(`- 成长层（慢变，不是规则）：${compact(normalized.growth)}`)
+  if (normalized.growth) {
+    // 成长层是「- 条目」多行结构。以前走 compact() 把换行压成空格，结果三条挤成一行、
+    // 前缀「- 」还留在句中，设置页的“记录”和“注入预览”看着像两份不同的东西。
+    // 这里去掉每行的「- 」、用；连接成一句，既保留分条感，也不再压平。
+    const growthItems = String(normalized.growth)
+      .split(/\r?\n/)
+      .map((line) => line.replace(/^-\s*/, '').trim().replace(/[。；]$/, ''))
+      .filter(Boolean)
+    if (growthItems.length > 0) lines.push(`- 成长层（慢变，不是规则）：${growthItems.join('；')}`)
+  }
   lines.push(`这是${normalized.name}的核心人设；名字、性别、原则不变，成长层会随经历慢慢变化。心情、天气和记忆是当天状态，不要与人设混为一谈。在不违反系统安全规则的前提下生效。`)
 
   return truncate(lines.join('\n'), normalized.maxChars)

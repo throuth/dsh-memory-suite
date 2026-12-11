@@ -35,6 +35,16 @@ assert.equal(multiline.thinking, 3)
 assert.equal(multiline.replyLength, 'medium')
 assert.match(personaModule.renderPersona(multiline), /第一行 第二行/)
 
+// 成长层是多行「- 条目」：渲染时去掉前缀、用；连接成一句，
+// 不能像普通字段那样压成空格（否则预览和记录看着像两份东西）。
+{
+  const withGrowth = personaModule.renderPersona(
+    personaModule.normalizePersona({ ...defaults, growth: '- 第一条规则\n- 第二条规则' }),
+  )
+  assert.match(withGrowth, /成长层（慢变，不是规则）：第一条规则；第二条规则/)
+  assert.ok(!withGrowth.includes('规则 - 第二条'), '不要把「- 」留在句中')
+}
+
 // 注入上限范围 400–2400（2026-12-08 从 2000 放宽，给 1000 字成长层留空间）
 assert.equal(personaModule.normalizePersona({ ...defaults, maxChars: 2400 }).maxChars, 2400)
 assert.equal(personaModule.normalizePersona({ ...defaults, maxChars: 2401 }).maxChars, 2200)
