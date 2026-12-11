@@ -1,0 +1,3 @@
+- insert:
+    - id: persona-card
+      name: '@local/persona-card'

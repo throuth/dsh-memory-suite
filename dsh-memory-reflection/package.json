@@ -1,0 +1,33 @@
+{
+  "name": "dsh-memory-reflection",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "记忆信号采集（2026-12-11 重置）：turn/end 捕获候选，memory_pending 只做回看，同一模式 30 天内 ≥2 次时在系统提示里放一行事实；不审批、不自动写入。",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "memory",
+    "reflection"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "exports": {
+    ".": "./index.js"
+  },
+  "files": [
+    "index.js",
+    "lib/*.js",
+    "cordis.patch.yml"
+  ],
+  "scripts": {
+    "test": "node tests/capture.mjs && node tests/stage1.mjs && node tests/signals.mjs && node tests/apply.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

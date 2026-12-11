@@ -1,0 +1,5 @@
+# dsh-memory-reflection bundle patch: 挂 Host 信号采集 + 触发提示。
+# name 必须是实际包名，cordis 按 name import 包。
+- insert:
+    - id: dsh-memory-reflection
+      name: dsh-memory-reflection

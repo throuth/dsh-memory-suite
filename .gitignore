@@ -1,0 +1,7 @@
+# 只发布这三个插件，工作区其他内容一律不进仓库
+/*
+!/.gitignore
+!/README.md
+!/dsh-persona-card/
+!/dsh-user-impression/
+!/dsh-memory-reflection/

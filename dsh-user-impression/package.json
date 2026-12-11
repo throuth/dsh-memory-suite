@@ -1,0 +1,56 @@
+{
+  "name": "@local/user-impression",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "小忆对聊天对象的印象：从态度、情绪和内容里逐渐总结，压缩成一小段上下文，让回应更有温度。",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "memory",
+    "impression",
+    "system-prompt"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "lib/*.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "tests/*.mjs"
+  ],
+  "scripts": {
+    "test": "node tests/offline.mjs && node tests/apply.mjs && node tests/decay.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-settings",
+        "@deepseek-ai/dsh-client-ui-theme"
+      ]
+    },
+    "compatibility": {
+      "dshReleases": {
+        "0.2.1-rc.3": "compatible"
+      }
+    }
+  }
+}
