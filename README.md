@@ -45,7 +45,7 @@ turn/end（completed）
 需要 DSH `0.2.1-rc.3` 或更高。
 
 ```powershell
-git clone https://github.com/<你的账号>/dsh-memory-suite.git
+git clone https://github.com/throuth/dsh-memory-suite.git
 ```
 
 对每个插件目录执行一次：
@@ -71,4 +71,4 @@ cd dsh-memory-reflection; npm test
 
 ## 配套 skill
 
-[memory-hygiene](https://github.com/<你的账号>/memory-hygiene) — 什么时候写、写到哪里、写满了怎么办。装到 `~/.dsh/skills/memory-hygiene`，跨这三个插件通用。
+[memory-hygiene](https://github.com/throuth/memory-hygiene) — 什么时候写、写到哪里、写满了怎么办。装到 `~/.dsh/skills/memory-hygiene`，跨这三个插件通用。
