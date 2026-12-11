@@ -1,9 +1,9 @@
 {
   "name": "@local/persona-card",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
-  "description": "小忆的人设卡：把稳定的人设、语气、思考灵活度和边界压缩成一小段系统提示，每次回复前注入。",
+  "description": "人设卡：把稳定的人设、语气、思考灵活度和边界压缩成一小段系统提示，每次回复前注入。",
   "keywords": [
     "dsh",
     "dsh-plugin",

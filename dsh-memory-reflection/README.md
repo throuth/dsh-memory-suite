@@ -39,7 +39,7 @@
 ## 测试
 
 ```powershell
-npm test   # capture / stage1（历史审批函数）/ signals / apply
+npm test   # capture / signals / apply
 ```
 
 ## 安装
@@ -47,14 +47,14 @@ npm test   # capture / stage1（历史审批函数）/ signals / apply
 需要 DSH `0.2.1-rc.3` 或更高。
 
 ```powershell
-git clone https://github.com/<你的账号>/dsh-memory-reflection.git
+git clone https://github.com/throuth/dsh-memory-suite.git
 ```
 
-然后在 DSH 里安装，`target` 指向克隆后的目录：
+然后在 DSH 里安装，`target` 指向克隆目录下的 `dsh-memory-reflection`：
 
 ```text
 plugin_manager install_bundle
-  target: <克隆目录的绝对路径>
+  target: <克隆目录>\dsh-memory-reflection
 ```
 
 数据写在 `~/.dsh/memory-reflection/`（可用 `DSH_MEMORY_REFLECTION_DIR` 覆盖），不在仓库里。

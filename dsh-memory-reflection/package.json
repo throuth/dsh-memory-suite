@@ -23,7 +23,7 @@
     "cordis.patch.yml"
   ],
   "scripts": {
-    "test": "node tests/capture.mjs && node tests/stage1.mjs && node tests/signals.mjs && node tests/apply.mjs"
+    "test": "node tests/capture.mjs && node tests/signals.mjs && node tests/apply.mjs"
   },
   "dsh": {
     "bundle": {

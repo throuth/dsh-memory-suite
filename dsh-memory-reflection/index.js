@@ -8,7 +8,7 @@
  *    （"30 天内你第 N 次提到类似的话：「…」"），出现一次即消费。
  *
  * 写入不在这里：判断和写入都归模型，走 user_impression observe / persona_grow。
- * memory_approve / memory_reject 与 lib/approve.js、lib/auto.js 已下线（未注册、未接线）。
+ * memory_approve / memory_reject 已下线，对应的审批实现（lib/approve.js、lib/auto.js）已删除。
  *
  * 硬约束（不要违反）：
  * 1. 绝不回写会话 —— 不调用 Session 的 append 写入方法。
